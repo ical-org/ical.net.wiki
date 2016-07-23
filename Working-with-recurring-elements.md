@@ -7,8 +7,15 @@ If you create an event or an alarm that happens more than once, it typically has
 * "Daily, forever"
 * "Every other Tuesday until the end of the year"
 * "The fourth Thursday of every November"
+* "Every day for all of time, except Sundays"
 
 You then want to _search_ for occurrences of that event during a given time period. This kicks off the machinery which generates the set of occurrences of that event that match your search criteria.
+
+### Exceptions to recurrence rules
+
+One of the bullets above says "Every day for all of time, except Sundays". Defining _exceptions_ to recurrence rules is identical to defining rules themselves. Each exception is itself a recurrence. If you create the set of all possible recurrences, and then subtract the set of exceptions, you are left with the occurrences that match your search criteria.
+
+Example below.
 
 ## Daily, for the month of July
 
@@ -94,4 +101,35 @@ var searchEnd = DateTime.Parse("2017-01-01");
 var usThanksgivings = vEvent.GetOccurrences(searchStart, searchEnd);
 
 Assert.AreEqual(17, usThanksgivings.Count);
+```
+
+## Every day in 2016, except Sundays
+
+Exceptions are another set of rules. Instead of defining the set of things we should _include_, they define the set of things we should _exclude_.
+
+Let's create an event that happens every day in 2016, between 07:00 and 08:00, except for Sundays:
+
+```csharp
+var vEvent = new Event
+{
+    DtStart = new CalDateTime(DateTime.Parse("2016-01-01T07:00")),
+    DtEnd = new CalDateTime(DateTime.Parse("2016-12-31T08:00")),
+    RecurrenceRules = new List<IRecurrencePattern> { new RecurrencePattern(FrequencyType.Daily, 1)},
+};
+
+//Define the exceptions: Sunday
+var exceptionRule = new RecurrencePattern(FrequencyType.Weekly, 1)
+{
+    ByDay = new List<IWeekDay> { new WeekDay(DayOfWeek.Sunday) }
+};
+vEvent.ExceptionRules = new List<IRecurrencePattern> {exceptionRule};
+
+var calendar = new Calendar();
+calendar.Events.Add(vEvent);
+
+// There should be 314 days that have event occurrences...
+var searchStart = DateTime.Parse("2015-12-31");
+var searchEnd = DateTime.Parse("2017-01-01");
+var occurrences = calendar.GetOccurrences(searchStart, searchEnd);
+Assert.AreEqual(314, occurrences.Count);
 ```
