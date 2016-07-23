@@ -4,9 +4,6 @@ This example shows the most common use case, with one `Calendar` inside a `Calen
 
 ```csharp
 var calendarCollection = Calendar.LoadFromFile(@"path\to\file.ics");
-
-var firstEvent = calendarCollection
-    .First()
-    .Events
-    .First();
+var firstCalendar = calendarCollection.First();
+var firstEvent = firstCalendar.Events.First();
 ```
