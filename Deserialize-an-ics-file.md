@@ -5,7 +5,6 @@ This example shows the most common use case, with one `Calendar` inside a `Calen
 ```csharp
 var calendarCollection = Calendar.LoadFromFile(@"path\to\file.ics");
 
-//A VCALENDAR may contain many VEVENTs, so get the first calendar's first event
 var firstEvent = calendarCollection
     .First()
     .Events
