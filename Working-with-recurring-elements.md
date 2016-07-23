@@ -8,7 +8,7 @@ If you create an event or an alarm that happens more than once, it typically has
 * "Every other Tuesday until the end of the year"
 * "The fourth Thursday of every November"
 
-You then want to _search_ for occurrences of that event during a given time period, which runs the machinery to generate a set of occurrences of that event, and then anything that's outside your search space is discarded.
+You then want to _search_ for occurrences of that event during a given time period. This kicks off the machinery which generates the set of occurrences of that event that match your search criteria.
 
 ## Daily, for the month of July
 
@@ -68,4 +68,30 @@ var searchEnd = DateTime.Parse("2016-12-31");
 var tuesdays = vEvent.GetOccurrences(searchStart, searchEnd);
 
 Assert.AreEqual(13, tuesdays.Count);
+```
+
+## The fourth Thursday of every November
+
+In the United States, Thanksgiving is the fourth Thursday of every November. Let's count the number of Thanksgivings between Jan 1, 2000 and Jan 1, 2017. We should end up with 17.
+
+```csharp
+// US Thanksgiving was on November 23 in 2000
+var vEvent = new Event
+{
+    DtStart = new CalDateTime(DateTime.Parse("2000-11-23T07:00")),
+    DtEnd = new CalDateTime(DateTime.Parse("2000-11-23T19:00")),
+};
+
+// Thanksgiving happens yearly, with no end
+var rrule = new RecurrencePattern(FrequencyType.Yearly, 1)
+{
+    Until = DateTime.MaxValue
+};
+vEvent.RecurrenceRules = new List<IRecurrencePattern> { rrule };
+
+var searchStart = DateTime.Parse("2000-01-01");
+var searchEnd = DateTime.Parse("2017-01-01");
+var usThanksgivings = vEvent.GetOccurrences(searchStart, searchEnd);
+
+Assert.AreEqual(17, usThanksgivings.Count);
 ```
