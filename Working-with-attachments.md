@@ -7,9 +7,45 @@ RFC 5545 [allows for attachments](https://tools.ietf.org/html/rfc5545#section-3.
 | VTODO    | `Todo`    |
 | VJOURNAL | `Journal` |
 
-## Creating the calendar component
+Attachments come in two forms:
 
-Suppose you have `SomeObject`:
+* `Uri`s pointing to some network-accessible resource
+* Base64-encoded strings that can represent anything
+
+## Uri attachment
+
+ical.net can serialize any URI that [System.Uri](https://msdn.microsoft.com/en-us/library/system.uri(v=vs.110).aspx) can understand: HTTP, email addresses, LDAP URLs, local filesystem paths, UNC paths, etc.
+
+```csharp
+var attachment = new Attachment(new Uri("ldap://example.com:3333/o=eExample Industries,c=3DUS??(cn=3DBJohn Smith)"));
+var calendar = new Calendar();
+var vEvent = new Event
+{
+    DtStart = new CalDateTime(DateTime.Parse("2016-07-23T07:00:00-04:00")),
+    DtEnd = new CalDateTime(DateTime.Parse("2016-07-23T08:00:00-04:00")),
+};
+
+vEvent.Attachments = new List<IAttachment> { attachment };
+calendar.Events.Add(vEvent);
+```
+
+And we can get the URI back:
+
+```csharp
+var uri = calendar
+    .Events
+    .First()
+    .Attachments
+    .Select(a => a.Uri)
+    .Single();
+```
+
+## Base64-encoded attachment
+
+Base64-encoded attachments can represent anything: numbers, strings, serialized objects, etc. If you can turn it into a byte array (`byte[]`), you can create an attachment from it.
+
+This example shows how to attach a JSON-serialized representation of an object to an `Event`.
+
 ```csharp
 public class SomeObject
 {
@@ -26,28 +62,24 @@ public class SomeObject
 }
 ```
 
-And you've serialized an instance of it to JSON:
+Suppose you serialize an instance to JSON:
 
 ```csharp
 var collection = new List<string>
 {
     "Foo", "Bar", "Baz", "Foo", "Bar", "Baz", "Foo", "Bar", "Baz",
-    "Foo", "Bar","Baz", "Foo", "Bar", "Baz", "Foo", "Bar", "Baz",
+    "Foo", "Bar", "Baz", "Foo", "Bar", "Baz", "Foo", "Bar", "Baz",
 };
 
-var theObject = new SomeObject(thisList: collection, theNumber: 42, theSet: collection);
-var serialized = JsonConvert.SerializeObject(theObject);  //JSON.net
+var someObject = new SomeObject(thisList: collection, theNumber: 42, theSet: collection);
+var json = JsonConvert.SerializeObject(someObject);  //JSON.net
 ```
 
 And you want to attach it to an instance of an `Event` object:
 
 ```csharp
-var asBytes = Encoding.UTF8.GetBytes(serialized);
-var attachment = new Attachment
-{
-    Data = asBytes,
-    ValueEncoding = Encoding.UTF8,
-};
+var asBytes = Encoding.UTF8.GetBytes(json);
+var binaryAttachment = new Attachment(asBytes);
 
 var calendar = new Calendar();
 var vEvent = new Event
@@ -59,15 +91,14 @@ vEvent.Attachments = new List<IAttachment> { attachment };
 calendar.Events.Add(vEvent);
 ```
 
-## Consuming the calendar component
-
-Building off the example above, you can get the string content back out by doing the reverse:
+You can then rehydrate an instance of `SomeObject`:
 
 ```csharp
-var unserializedAttachment = calendar
+var newSomeObj = calendar
     .Events
     .First()
     .Attachments
     .Select(a => Encoding.UTF8.GetString(a.Data))
-    .First();
+    .Select(json => JsonConvert.DeserializeObject<SomeObject>(json))
+    .Single();
 ```
