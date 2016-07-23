@@ -21,7 +21,7 @@ public void ConcurrentDeserialization_Test()
         {
             calendar = Calendar.LoadFromStream(reader);
         }
-        // You could do something more expensive like computing some recurrences here if you wished
+        // ...you could do something like computing some recurrences...
         return calendar;
     });
 
