@@ -32,4 +32,4 @@ public void ConcurrentDeserialization_Test()
 
 ## Historical note about thread-safety
 
-dday.ical had some bad behaviors around `SerializationContext`s. Those bugs should be fixed. ical.net tries to avoid doing dumb things with respect to not-thread-safe caching. If you find a bug, please file a ticket (preferably with a repro example) so I can fix it.
+dday.ical had some bad behaviors around `SerializationContext`s. Those bugs should be fixed. ical.net tries to avoid doing dumb things with respect to not-thread-safe caching. If you find a bug, please [create an issue](https://github.com/rianjs/ical.net/issues) (preferably with a repro example) so I can fix it.
