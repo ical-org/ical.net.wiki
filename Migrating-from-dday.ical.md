@@ -39,6 +39,6 @@ Here are two implementations that you can use paste into your app that do the sa
 
 These tweaks should be largely invisible, however if you had edge cases where Calendar A and Calendar B were the same, but Equals got it wrong, or they didn't produce identical hash codes, these should be fixed. In short, equality usually didn't account for child collections. ical.net does, top to bottom.
 
-## What am I missing?
+## What is this guide missing?
 
-If something bit you, and it's not noted here, please sent me an email, or 
+If something bit you, and it's not noted here, please [mailto:rstockbower@gmail.com](send me an email), or [create an issue](https://github.com/rianjs/ical.net/issues)
