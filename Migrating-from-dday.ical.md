@@ -28,12 +28,50 @@ The `LoadFromUri` method was removed from the `Calendar` object. You will have t
 
 Here are two implementations that you can use paste into your app that do the same thing as the old `LoadFromUri` method.
 
-### .NET 4.0 and below, using WebClient
-
 ### .NET 4.5+ and .NET Core using HttpClient
 #### async version (preferred)
+```csharp
+public static async Task<CalendarCollection> LoadFromUriAsync(Uri uri)
+{
+    using (var client = new HttpClient())
+    {
+        using (var response = await client.GetAsync(uri))
+        {
+            response.EnsureSuccessStatusCode();
+            var result = await response.Content.ReadAsStringAsync();
+            return Calendar.LoadFromStream(new StringReader(result)) as CalendarCollection;
+        }
+    }
+}
+```
 
 #### Synchronous (blocking)
+```csharp
+public static CalendarCollection LoadFromUri(Uri uri)
+{
+    using (var client = new HttpClient())
+    {
+        using (var response = client.GetAsync(uri).Result)
+        {
+            response.EnsureSuccessStatusCode();
+            var result = response.Content.ReadAsStringAsync().Result;
+            return Calendar.LoadFromStream(new StringReader(result)) as CalendarCollection;
+        }
+    }
+}
+```
+
+### .NET 4.0 and below, using WebClient
+```csharp
+public static CalendarCollection LoadFromUri(Uri uri)
+{
+    using (var client = new WebClient())
+    {
+        var rawContent = client.DownloadString(uri);
+        return Calendar.LoadFromStream(new StringReader(rawContent)) as CalendarCollection;
+    }
+}
+```
 
 ## Hashing and Equality
 
