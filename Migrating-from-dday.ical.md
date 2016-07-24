@@ -41,4 +41,4 @@ These tweaks should be largely invisible, however if you had edge cases where Ca
 
 ## What is this guide missing?
 
-If something bit you, and it's not noted here, please [mailto:rstockbower@gmail.com](send me an email), or [create an issue](https://github.com/rianjs/ical.net/issues)
+If something bit you, and it's not noted here, please [send me an email](mailto:rstockbower@gmail.com), or [create an issue](https://github.com/rianjs/ical.net/issues).
