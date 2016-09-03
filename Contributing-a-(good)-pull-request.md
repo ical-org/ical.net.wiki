@@ -18,8 +18,8 @@ In general:
 
 ### Automated tooling
 
-* Visual Studio settings (vssettings)
-* ReSharper settings (DotSettings)
+* [Visual Studio settings (vssettings)](https://github.com/rianjs/ical.net/blob/master/tooling/ical-net.vssettings)
+* [ReSharper (R#) settings (DotSettings)](https://github.com/rianjs/ical.net/blob/master/tooling/ical-net-rsharp.DotSettings.txt)
 
 ### Examples
 
