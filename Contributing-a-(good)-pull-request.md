@@ -18,7 +18,8 @@ In general:
 
 ### Automated tooling
 
-I use ReSharper for my
+* Visual Studio settings (vssettings)
+* ReSharper settings (DotSettings)
 
 ### Examples
 
