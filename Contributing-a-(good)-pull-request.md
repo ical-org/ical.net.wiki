@@ -7,6 +7,8 @@ A good pull request tells a story. Each commit is a chapter in that story. Like 
 
 Avoid putting unrelated ideas into a single pull request. I'll ask you to split them out if you do. There have been situations where people have submitted unrelated code changes in a single PR where one change was OK, and the other was not.
 
+_Don't submit code that breaks a unit test._ If a unit test is asserting incorrect behavior, please fix the test so it asserts the right thing(s).
+
 ## Coding standards and naming schemes
 
 In general:
