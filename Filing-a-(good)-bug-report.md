@@ -1,9 +1,9 @@
 ### Information to include
 
 * **Nuget version**: What version of the nuget package are you using? Did you update to the latest version? Sometimes I publish multiple nuget versions in a single day. Point releases typically contain one or more bugfixes, usually reported by people like you.
-* **Describe the observed behavior**: "Occurrences happened at the same time every day"
-* **Describe the expected behavior**: "I expected [date] to have a different time of [time]"
-* **A way to reproduce the problem**: VCALENDAR or VEVENT text often shows what you're describing in words.
+* Describe the **observed behavior**: "Occurrences happened at the same time every day"
+* Describe the **expected behavior**: "I expected [date] to have a different time of [time]"
+* A way to **reproduce the problem**: VCALENDAR or VEVENT text often shows what you're describing in words, and can be incorporated into a future unit test to make sure the problem doesn't resurface later.
 
 ### Example
 
