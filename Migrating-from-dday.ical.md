@@ -15,6 +15,7 @@ In general, the naming conventions follow Microsoft's [Framework Design Guidelin
 | UTC                 | Utc                |                                                                                                                                                                                                                                                                      |
 | Local               | AsSystemLocal      | `Local` did not represent "as the local time associated with the time zone entered". It always represented as the local time the system running the code was on, which is misleading, and, in many server contexts, may not be known by the developer ahead of time. |
 | TZID                | TzId               |                                                                                                                                                                                                                                                                      |
+| iCalTimeZone        | VTimeZone          |                                                                                                                                                                                                                                                                      |
 
 
 ## Calendar.LoadFromUri was removed
