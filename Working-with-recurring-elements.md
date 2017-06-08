@@ -77,6 +77,21 @@ var tuesdays = vEvent.GetOccurrences(searchStart, searchEnd);
 Assert.AreEqual(13, tuesdays.Count);
 ```
 
+## The second day of every month
+
+```csharp
+var rrules = new RecurrencePattern(FrequencyType.Monthly)
+{
+    ByMonthDay = new List<int> { 5 },  // Your day of the month goes here
+};
+var monthlyOnDay = new Event
+{
+    Start = new CalDateTime(_now),
+    End = new CalDateTime(_now.AddHours(1)),
+    RecurrenceRules = new List<IRecurrencePattern> { rrules },
+};
+```
+
 ## The fourth Thursday of every November
 
 In the United States, Thanksgiving is the fourth Thursday of every November. Let's count the number of Thanksgivings between Jan 1, 2000 and Jan 1, 2017. We should end up with 17.
