@@ -1,7 +1,5 @@
 ### On calendars
-When constructing a `Calendar`, you may wish to give it a time zone. The `ITimeZone` interface is implemented by the `VTimeZone` object.
-
-Behind the scenes, time zone oeprations use NodaTime to do the heavy lifting for date/time conversions, and any time zone string that NodaTime supports will work.
+When constructing a `Calendar`, you may wish to give it a time zone. Behind the scenes, time zone operations use NodaTime to do the heavy lifting for date/time conversions, and any time zone string that NodaTime supports will work.
 
 ```csharp
 var calendar = new Calendar();
@@ -21,7 +19,7 @@ var dailyUntilSummer = new RecurrencePattern(FrequencyType.Daily, 1)
 {
     Until = DateTime.Parse("2017-07-01 12:00"),
 };
-var calendarEvent = new Event
+var calendarEvent = new CalendarEvent
 {
     Start = new CalDateTime(start, "America/New_York"),
     End = new CalDateTime(end, "America/New_York"),
@@ -44,4 +42,23 @@ If you set a breakpoint after `occurrences`, and look at its contents, you'll se
 { Local = {3/11/2017 11:00:00 AM America/New_York}, Utc = {3/11/2017 4:00:00 PM} }
 { Local = {3/12/2017 11:00:00 AM America/New_York}, Utc = {3/12/2017 3:00:00 PM} }
 { Local = {3/13/2017 11:00:00 AM America/New_York}, Utc = {3/13/2017 3:00:00 PM} }
+```
+
+## Converting a time to another time zone
+
+Sometimes you may need to get a representation of a `Start` or `End` time to another time zone. You can do this with `ToTimeZone()`, which does NOT change the time zone of the original `CalDateTime`:
+
+```csharp
+var calendarEvent = new CalendarEvent
+{
+    Start = new CalDateTime(DateTime.Now, "America/New_York"),  // IANA time zone
+    // ...
+}
+
+// but you want to know what time that is in Canberra, Australia:
+var inCanberra = calendarEvent.Start.ToTimeZone("Australia/Canberra");
+
+// You can also convert to time zones in different time zone databases:
+// Libya Standard Time is a Windows time zone
+var inLibya = calendarEvent.Start.ToTimeZone("Libya Standard Time");
 ```
