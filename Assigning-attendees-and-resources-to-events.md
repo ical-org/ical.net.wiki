@@ -8,10 +8,10 @@ Here is a short example demonstrating how to add an `Attendee` to an `Event`:
 var now = DateTime.Now;
 var later = now.AddHours(1);
 
-var e = new Event
+var e = new CalendarEvent
 {
-    DtStart = new CalDateTime(now),
-    DtEnd = new CalDateTime(later),
+    Start = new CalDateTime(now),
+    End = new CalDateTime(later),
 };
 
 var attendee = new Attendee
@@ -26,7 +26,7 @@ e.Attendees = new List<IAttendee> {attendee};
 var calendar = new Calendar();
 calendar.Events.Add(e);
 
-var serializer = new CalendarSerializer(new SerializationContext());
+var serializer = new CalendarSerializer();
 var icalString = serializer.SerializeToString(calendar);
 Console.WriteLine(icalString);
 ```
@@ -35,8 +35,8 @@ Output:
 
 ```
 BEGIN:VCALENDAR
-PRODID:-//github.com/rianjs/ical.net//NONSGML ical.net 2.2//EN
-VERSION:2.0
+PRODID:-//github.com/rianjs/ical.net//NONSGML ical.net 4.0//EN
+VERSION:4.0
 BEGIN:VEVENT
 ATTENDEE;CN=Rian Stockbower;RSVP=TRUE:mailto:rstockbower@gmail.com
 DTEND:20160829T113706
@@ -56,18 +56,24 @@ Resources are just strings; they're often used to represent projectors, rooms, a
 var now = DateTime.Now;
 var later = now.AddHours(1);
 
-var e = new Event
+var e = new CalendarEvent
 {
-    DtStart = new CalDateTime(now),
-    DtEnd = new CalDateTime(later),
+    Start = new CalDateTime(now),
+    End = new CalDateTime(later),
 };
 
-e.Resources = new HashSet<string> {"Projector", "Room A", "DVD player", "Photoshop license A"};
+e.Resources = new HashSet<string>
+{
+    "Projector",
+    "Room A",
+    "DVD player",
+    "Photoshop license A"
+};
 
 var calendar = new Calendar();
 calendar.Events.Add(e);
 
-var serializer = new CalendarSerializer(new SerializationContext());
+var serializer = new CalendarSerializer();
 var icalString = serializer.SerializeToString(calendar);
 Console.WriteLine(icalString);
 ```
@@ -76,8 +82,8 @@ Output:
 
 ```
 BEGIN:VCALENDAR
-PRODID:-//github.com/rianjs/ical.net//NONSGML ical.net 2.2//EN
-VERSION:2.0
+PRODID:-//github.com/rianjs/ical.net//NONSGML ical.net 4.0//EN
+VERSION:4.0
 BEGIN:VEVENT
 DTEND:20160829T113956
 DTSTAMP:20160829T143956Z
