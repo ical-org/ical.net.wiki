@@ -55,7 +55,7 @@ public void GetOccurrencesConcurrently()
 }
 ```
 
-Or if you want to get really fancy, you could use parallelism in both places, though it's probably overkill. Deserializing a typical calendar takes about 0.5ms on a 2012 Core i5, and it's likely that the task partitioning overhead will exceed any gains. But you could try it:
+Or if you want to get really fancy, you could use parallelism in both places, though it's probably overkill. Deserializing a typical calendar takes about 0.5ms on a mobile, 2012 Core i5, and it's likely that the task partitioning costs will wash out any gains. But you could try it:
 
 ```csharp
 public void GetOccurrencesConcurrently()
