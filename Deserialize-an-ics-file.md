@@ -1,9 +1,32 @@
-It's somewhat unusual for an ics file to have more than one VCALENDAR within it, but it is allowed. Due to the container-like capabilities of an ics file, loading one produces a `CalendarCollection` instead of a single `Calendar`. In most use cases, there will only be one `Calendar` within that collection.
+`ics` files are like containers: they can contain one or more `VCALENDAR`s, and each `VCALENDAR` can contain many elements.
 
-This example shows the most common use case, with one `Calendar` inside a `CalendarCollection`. We'll use LINQ to "reach inside" the each collection, and take the first event.
+## Deserializing a single VCALENDAR
 
 ```csharp
-var calendarCollection = Calendar.LoadFromFile(@"path\to\file.ics");
-var firstCalendar = calendarCollection.First();
-var firstEvent = firstCalendar.Events.First();
+var calendar = Calendar.Load(icalText);
+```
+
+## Deserialize many calendars:
+
+```csharp
+var manyCalendars = CalendarCollection.Load(severalCalendarsText);
+```
+
+## Deserialize a calendar subcomponent:
+
+With v4, it's now possible to deserialize smaller entities like `CalendarEvent`s:
+
+```csharp
+const string veventText = @"BEGIN:VEVENT
+CREATED:20060717T210517Z
+LAST-MODIFIED:20060717T210718Z
+DTSTAMP:20060717T210718Z
+UID:uuid1153170430406
+SUMMARY:Test event
+DTSTART:20060718T100000
+DTEND:20060718T110000
+LOCATION:Daywest
+END:VEVENT";
+
+var calendarEvent = Calendar.Load<CalendarEvent>(veventTest);
 ```
