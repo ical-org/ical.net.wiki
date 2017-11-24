@@ -9,15 +9,15 @@ var rrule = new RecurrencePattern(FrequencyType.Daily, 1) { Count = 5 };
 
 var e = new Event
 {
-    DtStart = new CalDateTime(now),
-    DtEnd = new CalDateTime(later),
+    Start = new CalDateTime(now),
+    End = new CalDateTime(later),
     RecurrenceRules = new List<IRecurrencePattern> { rrule },
 };
 
 var calendar = new Calendar();
 calendar.Events.Add(e);
 
-var serializer = new CalendarSerializer(new SerializationContext());
+var serializer = new CalendarSerializer();
 var serializedCalendar = serializer.SerializeToString(calendar);
 ```
 
@@ -25,8 +25,8 @@ Output:
 
 ```
 BEGIN: VCALENDAR
-VERSION:2.0
-PRODID: -//github.com/rianjs/ical.net//NONSGML ical.net 2.1//EN
+VERSION:4.0
+PRODID: -//github.com/rianjs/ical.net//NONSGML ical.net 4.0//EN
 BEGIN:VEVENT
 DTEND:20160704T172520
 DTSTAMP:20160704T162520
