@@ -23,10 +23,10 @@ Suppose we want to create an event for July 1, between 07:00 and 08:00 that recu
 
 ```csharp
 // The first instance of an event taking place on July 1, 2016 between 07:00 and 08:00.
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2016-07-01T07:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2016-07-01T08:00")),
+    Start = new CalDateTime(DateTime.Parse("2016-07-01T07:00")),
+    End = new CalDateTime(DateTime.Parse("2016-07-01T08:00")),
 };
 
 // Recur daily through the end of the day, July 31, 2016
@@ -35,7 +35,7 @@ var recurrenceRule = new RecurrencePattern(FrequencyType.Daily, interval: 1)
     Until = DateTime.Parse("2016-07-31T11:59:59")
 };
 
-vEvent.RecurrenceRules = new List<IRecurrencePattern> {recurrenceRule};
+vEvent.RecurrenceRules = new List<RecurrencePattern> {recurrenceRule};
 var calendar = new Calendar();
 calendar.Events.Add(vEvent);
 ```
@@ -56,10 +56,10 @@ Suppose we have an event taking place between 07:00 and 08:00 on Tuesday, July 5
 
 ```csharp
 // An event taking place between 07:00 and 08:00, beginning July 5 (a Tuesday)
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2016-07-05T07:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2016-07-05T08:00")),
+    Start = new CalDateTime(DateTime.Parse("2016-07-05T07:00")),
+    End = new CalDateTime(DateTime.Parse("2016-07-05T08:00")),
 };
 
 // Recurring every other Tuesday until Dec 31
@@ -67,7 +67,7 @@ var rrule = new RecurrencePattern(FrequencyType.Weekly, 2)
 {
     Until = DateTime.Parse("2016-12-31T11:59:59")
 };
-vEvent.RecurrenceRules = new List<IRecurrencePattern> { rrule };
+vEvent.RecurrenceRules = new List<RecurrencePattern> { rrule };
 
 // Count every other Tuesday between Jan 1, 2010 and Dec 31. There should be 13 in total
 var searchStart = DateTime.Parse("2010-01-01");
@@ -82,13 +82,13 @@ Assert.AreEqual(13, tuesdays.Count);
 ```csharp
 var rrules = new RecurrencePattern(FrequencyType.Monthly)
 {
-    ByMonthDay = new List<int> { 5 },  // Your day of the month goes here
+    ByMonthDay = new List<int> { 2 },  // Your day of the month goes here
 };
-var monthlyOnDay = new Event
+var monthlyOnDay = new CalendarEvent
 {
     Start = new CalDateTime(_now),
     End = new CalDateTime(_now.AddHours(1)),
-    RecurrenceRules = new List<IRecurrencePattern> { rrules },
+    RecurrenceRules = new List<RecurrencePattern> { rrules },
 };
 ```
 
@@ -98,10 +98,10 @@ In the United States, Thanksgiving is the fourth Thursday of every November. Let
 
 ```csharp
 // US Thanksgiving was on November 23 in 2000
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2000-11-23T07:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2000-11-23T19:00")),
+    Start = new CalDateTime(DateTime.Parse("2000-11-23T07:00")),
+    End = new CalDateTime(DateTime.Parse("2000-11-23T19:00")),
 };
 
 // Thanksgiving happens yearly, with no end
@@ -113,7 +113,7 @@ var rrule = new RecurrencePattern(FrequencyType.Yearly, 1)
     ByDay = new List<IWeekDay> { new WeekDay { DayOfWeek = DayOfWeek.Thursday, Offset = 4 } },
     Until = DateTime.MaxValue
 };
-vEvent.RecurrenceRules = new List<IRecurrencePattern> { rrule };
+vEvent.RecurrenceRules = new List<RecurrencePattern> { rrule };
 
 var searchStart = DateTime.Parse("2000-01-01");
 var searchEnd = DateTime.Parse("2017-01-01");
@@ -133,11 +133,11 @@ Exceptions are another set of rules. Instead of defining the set of things we sh
 Let's create an event that happens every day in 2016, between 07:00 and 08:00, except for Sundays:
 
 ```csharp
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2016-01-01T07:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2016-12-31T08:00")),
-    RecurrenceRules = new List<IRecurrencePattern> { new RecurrencePattern(FrequencyType.Daily, 1)},
+    Start = new CalDateTime(DateTime.Parse("2016-01-01T07:00")),
+    End = new CalDateTime(DateTime.Parse("2016-12-31T08:00")),
+    RecurrenceRules = new List<RecurrencePattern> { new RecurrencePattern(FrequencyType.Daily, 1)},
 };
 
 //Define the exceptions: Sunday
@@ -145,7 +145,7 @@ var exceptionRule = new RecurrencePattern(FrequencyType.Weekly, 1)
 {
     ByDay = new List<IWeekDay> { new WeekDay(DayOfWeek.Sunday) }
 };
-vEvent.ExceptionRules = new List<IRecurrencePattern> {exceptionRule};
+vEvent.ExceptionRules = new List<RecurrencePattern> {exceptionRule};
 
 var calendar = new Calendar();
 calendar.Events.Add(vEvent);
