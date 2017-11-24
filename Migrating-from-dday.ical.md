@@ -1,4 +1,4 @@
-ical.net is a continuation of the old dday.ical library. For the most part, it looks and works exactly the same as dday.ical. A _few_ things have change, but adapting your your code shouldn't take more than a few minutes.
+ical.net has its roots in dday.ical, but has diverged significantly. In some ways, the API is similar, and in some ways, it's different. Adapting your your code shouldn't take more than a few minutes.
 
 ## Some things were renamed
 
@@ -6,7 +6,7 @@ The table below is not exhaustive; it only represents the common objects and pro
 
 In general, the naming conventions follow Microsoft's [Framework Design Guidelines](https://msdn.microsoft.com/en-us/library/ms229002(v=vs.110).aspx).
 
-| dday.ical           | ical.net           | Notes                                                                                                                                                                                                                                                                |
+| dday.ical           | ical.net (v4)          | Notes                                                                                                                                                                                                                                                                |
 |---------------------|--------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | iCalendarCollection | CalendarCollection |                                                                                                                                                                                                                                                                      |
 | IICalendar          | ICalendar          | The interface representing the actual calendar                                                                                                                                                                                                                       |
@@ -29,47 +29,31 @@ The `LoadFromUri` method was removed from the `Calendar` object. You will have t
 
 Here are two implementations that you can use paste into your app that do the same thing as the old `LoadFromUri` method.
 
-### .NET 4.5+ and .NET Core using HttpClient
+### .NET 4.6+ and .NET Core using HttpClient
 #### async version (preferred)
 ```csharp
-public static async Task<CalendarCollection> LoadFromUriAsync(Uri uri)
+public static async Task<Calendar> LoadFromUriAsync(Uri uri)
 {
-    using (var client = new HttpClient())
+    using (var client = new HttpClient())  // In a real application, this should be a long-lived object
+    using (var response = await client.GetAsync(uri))
     {
-        using (var response = await client.GetAsync(uri))
-        {
-            response.EnsureSuccessStatusCode();
-            var result = await response.Content.ReadAsStringAsync();
-            return Calendar.LoadFromStream(new StringReader(result)) as CalendarCollection;
-        }
+        response.EnsureSuccessStatusCode();
+        var result = await response.Content.ReadAsStringAsync();
+        return Calendar.Load(result);
     }
 }
 ```
 
 #### Synchronous (blocking)
 ```csharp
-public static CalendarCollection LoadFromUri(Uri uri)
+public static Calendar LoadFromUri(Uri uri)
 {
-    using (var client = new HttpClient())
+    using (var client = new HttpClient())   // In a real application, this should be a long-lived object
+    using (var response = client.GetAsync(uri).Result)
     {
-        using (var response = client.GetAsync(uri).Result)
-        {
-            response.EnsureSuccessStatusCode();
-            var result = response.Content.ReadAsStringAsync().Result;
-            return Calendar.LoadFromStream(new StringReader(result)) as CalendarCollection;
-        }
-    }
-}
-```
-
-### .NET 4.0 and below, using WebClient
-```csharp
-public static CalendarCollection LoadFromUri(Uri uri)
-{
-    using (var client = new WebClient())
-    {
-        var rawContent = client.DownloadString(uri);
-        return Calendar.LoadFromStream(new StringReader(rawContent)) as CalendarCollection;
+        response.EnsureSuccessStatusCode();
+        var result = response.Content.ReadAsStringAsync().Result;
+        return Calendar.Load(result);
     }
 }
 ```
