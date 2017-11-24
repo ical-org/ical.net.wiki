@@ -3,7 +3,7 @@ RFC 5545 [allows for attachments](https://tools.ietf.org/html/rfc5545#section-3.
 | RFC 5445 | ical.net  |
 |----------|-----------|
 | VALARM   | `Alarm`   |
-| VEVENT   | `Event`   |
+| VEVENT   | `CalendarEvent`   |
 | VTODO    | `Todo`    |
 | VJOURNAL | `Journal` |
 
@@ -19,13 +19,13 @@ ical.net can serialize any URI that [System.Uri](https://msdn.microsoft.com/en-u
 ```csharp
 var attachment = new Attachment(new Uri("ldap://example.com:3333/o=eExample Industries,c=3DUS??(cn=3DBJohn Smith)"));
 var calendar = new Calendar();
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2016-07-23T07:00:00-04:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2016-07-23T08:00:00-04:00")),
+    Start = new CalDateTime(DateTime.Parse("2016-07-23T07:00:00-04:00")),
+    End = new CalDateTime(DateTime.Parse("2016-07-23T08:00:00-04:00")),
 };
 
-vEvent.Attachments = new List<IAttachment> { attachment };
+vEvent.Attachments = new List<Attachment> { attachment };
 calendar.Events.Add(vEvent);
 ```
 
@@ -75,19 +75,19 @@ var someObject = new SomeObject(thisList: collection, theNumber: 42, theSet: col
 var json = JsonConvert.SerializeObject(someObject);  //JSON.net
 ```
 
-And you want to attach it to an instance of an `Event` object:
+And you want to attach it to an instance of a `CalendarEvent` object:
 
 ```csharp
 var asBytes = Encoding.UTF8.GetBytes(json);
 var binaryAttachment = new Attachment(asBytes);
 
 var calendar = new Calendar();
-var vEvent = new Event
+var vEvent = new CalendarEvent
 {
-    DtStart = new CalDateTime(DateTime.Parse("2016-07-23T07:00:00-04:00")),
-    DtEnd = new CalDateTime(DateTime.Parse("2016-07-23T08:00:00-04:00")),
+    Start = new CalDateTime(DateTime.Parse("2016-07-23T07:00:00-04:00")),
+    End = new CalDateTime(DateTime.Parse("2016-07-23T08:00:00-04:00")),
 };
-vEvent.Attachments = new List<IAttachment> { attachment };
+vEvent.Attachments = new List<Attachment> { attachment };
 calendar.Events.Add(vEvent);
 ```
 
