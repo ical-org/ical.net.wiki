@@ -11,7 +11,7 @@ var e = new Event
 {
     Start = new CalDateTime(now),
     End = new CalDateTime(later),
-    RecurrenceRules = new List<IRecurrencePattern> { rrule },
+    RecurrenceRules = new List<RecurrencePattern> { rrule },
 };
 
 var calendar = new Calendar();
