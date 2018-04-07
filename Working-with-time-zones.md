@@ -23,7 +23,7 @@ var calendarEvent = new CalendarEvent
 {
     Start = new CalDateTime(start, "America/New_York"),
     End = new CalDateTime(end, "America/New_York"),
-    RecurrenceRules = new List<IRecurrencePattern> { dailyUntilSummer },
+    RecurrenceRules = new List<RecurrencePattern> { dailyUntilSummer },
 };
 
 var calendar = new Calendar();
