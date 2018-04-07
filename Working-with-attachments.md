@@ -44,7 +44,7 @@ var uri = calendar
 
 Base64-encoded attachments can represent anything: numbers, strings, serialized objects, etc. If you can turn it into a byte array (`byte[]`), you can create an attachment from it.
 
-This example shows how to attach a JSON-serialized representation of an object to an `Event`.
+This example shows how to attach a JSON-serialized representation of an object to a `CalendarEvent`.
 
 ```csharp
 public class SomeObject
