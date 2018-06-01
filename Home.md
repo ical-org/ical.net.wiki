@@ -7,7 +7,7 @@ var later = now.AddHours(1);
 //Repeat daily for 5 days
 var rrule = new RecurrencePattern(FrequencyType.Daily, 1) { Count = 5 };
 
-var e = new Event
+var e = new CalendarEvent
 {
     Start = new CalDateTime(now),
     End = new CalDateTime(later),
