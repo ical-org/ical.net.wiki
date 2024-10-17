@@ -95,6 +95,7 @@ RESOURCES:Photoshop license A
 SEQUENCE:0
 UID:73d81fac-5540-43e1-82e1-c8354369306d
 END:VEVENT
-END:VCALENDAR```
+END:VCALENDAR
+```
 
 ical.net [does not fully model the Resources property](https://tools.ietf.org/html/rfc5545#section-3.8.1.10). For most use cases, its treatment is probably sufficient.
