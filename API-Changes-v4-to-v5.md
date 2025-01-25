@@ -1,3 +1,5 @@
+This file was generated with the **api-tool** of [ApiTools.NuGetDiff Repository](https://github.com/mattleibow/Mono.ApiTools.NuGetDiff)
+
 # API diff: Ical.Net.dll
 
 ## Ical.Net.dll
