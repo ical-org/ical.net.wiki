@@ -4,11 +4,7 @@ This file was generated with the **api-tool** of [ApiTools.NuGetDiff Repository]
 
 ## Ical.Net.dll
 
-> Assembly Version Changed: 5.0.0-daily.3 vs 4.3.1
-
-### Namespace Ical.Net
-
-#### Type Changed: Ical.Net.Calendar
+> Assembly Version Changed: **5.0.0-daily.4 vs 4.3.1**
 
 Removed properties:
 
@@ -28,6 +24,8 @@ public void Evaluate<T> (DataTypes.IDateTime fromDate, DataTypes.IDateTime toDat
 
 [Obsolete ("This method is no longer supported.  Use GetOccurrences() instead.")]
 public void Evaluate (DataTypes.IDateTime fromDate, DataTypes.IDateTime toDate);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
 public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.IDateTime dt);
 public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime dt);
 public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences<T> (System.DateTime dt);
@@ -41,8 +39,10 @@ public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccur
 Added methods:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
-public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
+public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
 public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (System.DateTime? startTime, System.DateTime? endTime);
 public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (System.DateTime? startTime, System.DateTime? endTime);
 ```
@@ -54,6 +54,8 @@ Removed methods:
 
 ```csharp
 public void ClearEvaluation ();
+public CalendarComponents.FreeBusy GetFreeBusy (DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
+public CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
 public System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.IDateTime dt);
 public System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime dt);
 public System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences<T> (System.DateTime dt);
@@ -67,8 +69,10 @@ public System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccurrences (
 Added methods:
 
 ```csharp
-public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
-public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
+public CalendarComponents.FreeBusy GetFreeBusy (DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+public CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
+public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
 public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (System.DateTime? startTime, System.DateTime? endTime);
 public System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (System.DateTime? startTime, System.DateTime? endTime);
 ```
@@ -132,6 +136,23 @@ None = -2147483648,
 ```
 
 
+#### Type Changed: Ical.Net.IGetFreeBusy
+
+Removed methods:
+
+```csharp
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.IDateTime fromInclusive, DataTypes.IDateTime toExclusive);
+```
+
+Added methods:
+
+```csharp
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+public virtual CalendarComponents.FreeBusy GetFreeBusy (DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<DataTypes.Attendee> contacts, DataTypes.CalDateTime fromInclusive, DataTypes.CalDateTime toExclusive);
+```
+
+
 #### Type Changed: Ical.Net.IGetOccurrences
 
 Removed methods:
@@ -147,7 +168,7 @@ public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccur
 Added methods:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
+public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
 public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (System.DateTime? startTime, System.DateTime? endTime);
 ```
 
@@ -166,7 +187,7 @@ public virtual System.Collections.Generic.HashSet<DataTypes.Occurrence> GetOccur
 Added methods:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
+public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
 public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences<T> (System.DateTime? startTime, System.DateTime? endTime);
 ```
 
@@ -176,10 +197,16 @@ public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetO
 Modified properties:
 
 ```diff
+-public virtual DataTypes.IDateTime DtStart { get; set; }
++public virtual DataTypes.CalDateTime DtStart { get; set; }
 -public virtual System.Collections.Generic.IList<DataTypes.PeriodList> ExceptionDates { get; ---set;--- }
 +public virtual DataTypes.ExceptionDates ExceptionDates { get; set; }
 -public virtual System.Collections.Generic.IList<DataTypes.PeriodList> RecurrenceDates { get; ---set;--- }
 +public virtual DataTypes.RecurrenceDates RecurrenceDates { get; set; }
+-public virtual DataTypes.IDateTime RecurrenceId { get; set; }
++public virtual DataTypes.CalDateTime RecurrenceId { get; set; }
+-public virtual DataTypes.IDateTime Start { get; set; }
++public virtual DataTypes.CalDateTime Start { get; set; }
 ```
 
 Removed methods:
@@ -196,7 +223,7 @@ Added methods:
 
 ```csharp
 public override int GetHashCode ();
-public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.IDateTime startTime, DataTypes.IDateTime endTime);
+public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (DataTypes.CalDateTime startTime, DataTypes.CalDateTime endTime);
 public virtual System.Collections.Generic.IEnumerable<DataTypes.Occurrence> GetOccurrences (System.DateTime? startTime, System.DateTime? endTime);
 ```
 
@@ -221,10 +248,19 @@ Modified properties:
 +public virtual Ical.Net.DataTypes.Duration Duration { get; set; }
 ```
 
-Removed method:
+Removed methods:
 
 ```csharp
 protected virtual void AddRepeatedItems ();
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> GetOccurrences (IRecurringComponent rc, Ical.Net.DataTypes.IDateTime fromDate, Ical.Net.DataTypes.IDateTime toDate);
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> Poll (Ical.Net.DataTypes.IDateTime start, Ical.Net.DataTypes.IDateTime end);
+```
+
+Added methods:
+
+```csharp
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> GetOccurrences (IRecurringComponent rc, Ical.Net.DataTypes.CalDateTime fromDate, Ical.Net.DataTypes.CalDateTime toDate);
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> Poll (Ical.Net.DataTypes.CalDateTime start, Ical.Net.DataTypes.CalDateTime end);
 ```
 
 
@@ -239,8 +275,12 @@ public override Ical.Net.DataTypes.IDateTime DtStart { get; set; }
 Modified properties:
 
 ```diff
+-public virtual Ical.Net.DataTypes.IDateTime DtEnd { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime DtEnd { get; set; }
 -public virtual System.TimeSpan Duration { get; set; }
 +public virtual Ical.Net.DataTypes.Duration? Duration { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime End { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime End { get; set; }
  public ---virtual--- Ical.Net.DataTypes.GeographicLocation GeographicLocation { get; set; }
  public virtual bool IsAllDay { get; ---set;--- }
  public ---virtual--- string Location { get; set; }
@@ -257,6 +297,51 @@ protected override void OnDeserialized (System.Runtime.Serialization.StreamingCo
 ```
 
 
+#### Type Changed: Ical.Net.CalendarComponents.FreeBusy
+
+Modified properties:
+
+```diff
+-public virtual Ical.Net.DataTypes.IDateTime DtEnd { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime DtEnd { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime DtStart { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime DtStart { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime End { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime End { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime Start { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime Start { get; set; }
+```
+
+Removed methods:
+
+```csharp
+public static FreeBusy CreateRequest (Ical.Net.DataTypes.IDateTime fromInclusive, Ical.Net.DataTypes.IDateTime toExclusive, Ical.Net.DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Attendee> contacts);
+public virtual Ical.Net.FreeBusyStatus GetFreeBusyStatus (Ical.Net.DataTypes.IDateTime dt);
+```
+
+Added methods:
+
+```csharp
+public static FreeBusy CreateRequest (Ical.Net.DataTypes.CalDateTime fromInclusive, Ical.Net.DataTypes.CalDateTime toExclusive, Ical.Net.DataTypes.Organizer organizer, System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Attendee> contacts);
+public virtual Ical.Net.FreeBusyStatus GetFreeBusyStatus (Ical.Net.DataTypes.CalDateTime dt);
+```
+
+
+#### Type Changed: Ical.Net.CalendarComponents.IAlarmContainer
+
+Removed method:
+
+```csharp
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> PollAlarms (Ical.Net.DataTypes.IDateTime startTime, Ical.Net.DataTypes.IDateTime endTime);
+```
+
+Added method:
+
+```csharp
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> PollAlarms (Ical.Net.DataTypes.CalDateTime startTime, Ical.Net.DataTypes.CalDateTime endTime);
+```
+
+
 #### Type Changed: Ical.Net.CalendarComponents.IRecurrable
 
 Modified properties:
@@ -266,6 +351,32 @@ Modified properties:
 +public abstract Ical.Net.DataTypes.ExceptionDates ExceptionDates { get; set; }
 -public abstract System.Collections.Generic.IList<Ical.Net.DataTypes.PeriodList> RecurrenceDates { get; ---set;--- }
 +public abstract Ical.Net.DataTypes.RecurrenceDates RecurrenceDates { get; set; }
+-public abstract Ical.Net.DataTypes.IDateTime RecurrenceId { get; set; }
++public abstract Ical.Net.DataTypes.CalDateTime RecurrenceId { get; set; }
+-public abstract Ical.Net.DataTypes.IDateTime Start { get; set; }
++public abstract Ical.Net.DataTypes.CalDateTime Start { get; set; }
+```
+
+
+#### Type Changed: Ical.Net.CalendarComponents.IRecurringComponent
+
+Modified properties:
+
+```diff
+-public abstract Ical.Net.DataTypes.IDateTime Created { get; set; }
++public abstract Ical.Net.DataTypes.CalDateTime Created { get; set; }
+-public abstract Ical.Net.DataTypes.IDateTime LastModified { get; set; }
++public abstract Ical.Net.DataTypes.CalDateTime LastModified { get; set; }
+```
+
+
+#### Type Changed: Ical.Net.CalendarComponents.IUniqueComponent
+
+Modified properties:
+
+```diff
+-public abstract Ical.Net.DataTypes.IDateTime DtStamp { get; set; }
++public abstract Ical.Net.DataTypes.CalDateTime DtStamp { get; set; }
 ```
 
 
@@ -274,10 +385,20 @@ Modified properties:
 Modified properties:
 
 ```diff
+-public virtual Ical.Net.DataTypes.IDateTime Created { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime Created { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime DtStart { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime DtStart { get; set; }
 -public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.PeriodList> ExceptionDates { get; ---set;--- }
 +public virtual Ical.Net.DataTypes.ExceptionDates ExceptionDates { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime LastModified { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime LastModified { get; set; }
 -public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.PeriodList> RecurrenceDates { get; ---set;--- }
 +public virtual Ical.Net.DataTypes.RecurrenceDates RecurrenceDates { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime RecurrenceId { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime RecurrenceId { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime Start { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime Start { get; set; }
 ```
 
 Removed methods:
@@ -288,13 +409,15 @@ public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Occurrence>
 public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Occurrence> GetOccurrences (System.DateTime dt);
 public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Occurrence> GetOccurrences (Ical.Net.DataTypes.IDateTime startTime, Ical.Net.DataTypes.IDateTime endTime);
 public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Occurrence> GetOccurrences (System.DateTime startTime, System.DateTime endTime);
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> PollAlarms (Ical.Net.DataTypes.IDateTime startTime, Ical.Net.DataTypes.IDateTime endTime);
 ```
 
 Added methods:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Occurrence> GetOccurrences (Ical.Net.DataTypes.IDateTime startTime, Ical.Net.DataTypes.IDateTime endTime);
+public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Occurrence> GetOccurrences (Ical.Net.DataTypes.CalDateTime startTime, Ical.Net.DataTypes.CalDateTime endTime);
 public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Occurrence> GetOccurrences (System.DateTime? startTime, System.DateTime? endTime);
+public virtual System.Collections.Generic.IList<Ical.Net.DataTypes.AlarmOccurrence> PollAlarms (Ical.Net.DataTypes.CalDateTime startTime, Ical.Net.DataTypes.CalDateTime endTime);
 ```
 
 
@@ -309,8 +432,36 @@ public override Ical.Net.DataTypes.IDateTime DtStart { get; set; }
 Modified properties:
 
 ```diff
+-public virtual Ical.Net.DataTypes.IDateTime Completed { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime Completed { get; set; }
+-public virtual Ical.Net.DataTypes.IDateTime Due { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime Due { get; set; }
 -public virtual System.TimeSpan Duration { get; set; }
 +public virtual Ical.Net.DataTypes.Duration? Duration { get; set; }
+```
+
+Removed methods:
+
+```csharp
+public virtual bool IsActive (Ical.Net.DataTypes.IDateTime currDt);
+public virtual bool IsCompleted (Ical.Net.DataTypes.IDateTime currDt);
+```
+
+Added methods:
+
+```csharp
+public virtual bool IsActive (Ical.Net.DataTypes.CalDateTime currDt);
+public virtual bool IsCompleted (Ical.Net.DataTypes.CalDateTime currDt);
+```
+
+
+#### Type Changed: Ical.Net.CalendarComponents.UniqueComponent
+
+Modified properties:
+
+```diff
+-public virtual Ical.Net.DataTypes.IDateTime DtStamp { get; set; }
++public virtual Ical.Net.DataTypes.CalDateTime DtStamp { get; set; }
 ```
 
 
@@ -331,11 +482,41 @@ Modified methods:
 
 ### Namespace Ical.Net.DataTypes
 
+#### Type Changed: Ical.Net.DataTypes.AlarmOccurrence
+
+Removed constructor:
+
+```csharp
+public AlarmOccurrence (Ical.Net.CalendarComponents.Alarm a, IDateTime dt, Ical.Net.CalendarComponents.IRecurringComponent rc);
+```
+
+Added constructor:
+
+```csharp
+public AlarmOccurrence (Ical.Net.CalendarComponents.Alarm a, CalDateTime dt, Ical.Net.CalendarComponents.IRecurringComponent rc);
+```
+
+Modified properties:
+
+```diff
+-public IDateTime DateTime { get; set; }
++public CalDateTime DateTime { get; set; }
+```
+
+
 #### Type Changed: Ical.Net.DataTypes.CalDateTime
+
+Modified base type:
+
+```diff
+-Ical.Net.DataTypes.EncodableDataType
++System.Object
+```
 
 Removed constructors:
 
 ```csharp
+public CalDateTime (IDateTime value);
 public CalDateTime (System.DateTime value);
 public CalDateTime (string value);
 public CalDateTime (System.DateTime value, string tzId);
@@ -354,11 +535,30 @@ Modified constructors:
 Added constructors:
 
 ```csharp
+public CalDateTime (CalDateTime value);
 public CalDateTime (System.DateOnly date);
 public CalDateTime (System.DateTime value, bool hasTime);
 public CalDateTime (string value, string tzId);
 public CalDateTime (System.DateOnly date, System.TimeOnly? time, string tzId);
 public CalDateTime (System.DateTime value, string tzId, bool hasTime);
+```
+
+Removed interfaces:
+
+```csharp
+ICalendarDataType
+ICalendarParameterCollectionContainer
+IDateTime
+IEncodableDataType
+Ical.Net.ICopyable
+Ical.Net.IServiceProvider
+System.IComparable<IDateTime>
+```
+
+Added interface:
+
+```csharp
+System.IComparable<CalDateTime>
 ```
 
 Added field:
@@ -372,6 +572,7 @@ Removed properties:
 ```csharp
 public virtual System.DateTimeOffset AsDateTimeOffset { get; }
 public virtual System.DateTime AsSystemLocal { get; }
+public override Ical.Net.ICalendarObject AssociatedObject { get; set; }
 public virtual bool HasDate { get; set; }
 public virtual int Millisecond { get; }
 public virtual long Ticks { get; }
@@ -381,18 +582,41 @@ public System.TimeSpan TimeOfDay { get; }
 Modified properties:
 
 ```diff
--public virtual final System.DateTime Date { get; }
-+public virtual final System.DateOnly Date { get; }
- public virtual final bool HasTime { get; ---set;--- }
- public virtual final string TzId { get; ---set;--- }
- public virtual final System.DateTime Value { get; ---set;--- }
+-public virtual System.DateTime AsUtc { get; }
++public final System.DateTime AsUtc { get; }
+-public virtual System.DateTime---System.DateOnly--- Date { get; }
++public final +++System.DateTime+++System.DateOnly Date { get; }
+-public virtual int Day { get; }
++public final int Day { get; }
+-public virtual System.DayOfWeek DayOfWeek { get; }
++public final System.DayOfWeek DayOfWeek { get; }
+-public virtual bool HasTime { get; ---set;--- }
++public final bool HasTime { get; set; }
+-public virtual int Hour { get; }
++public final int Hour { get; }
+-public virtual bool IsUtc { get; }
++public final bool IsUtc { get; }
+-public virtual int Minute { get; }
++public final int Minute { get; }
+-public virtual int Month { get; }
++public final int Month { get; }
+-public virtual int Second { get; }
++public final int Second { get; }
+-public virtual string TimeZoneName { get; }
++public final string TimeZoneName { get; }
+-public virtual string TzId { get; ---set;--- }
++public final string TzId { get; set; }
+-public virtual System.DateTime Value { get; ---set;--- }
++public final System.DateTime Value { get; set; }
+-public virtual int Year { get; }
++public final int Year { get; }
 ```
 
 Added properties:
 
 ```csharp
-public virtual bool IsFloating { get; }
-public virtual System.TimeOnly? Time { get; }
+public bool IsFloating { get; }
+public System.TimeOnly? Time { get; }
 public static CalDateTime UtcNow { get; }
 ```
 
@@ -400,12 +624,31 @@ Removed methods:
 
 ```csharp
 public virtual IDateTime Add (System.TimeSpan ts);
+public virtual IDateTime AddDays (int days);
+public virtual IDateTime AddHours (int hours);
 public virtual IDateTime AddMilliseconds (int milliseconds);
+public virtual IDateTime AddMinutes (int minutes);
+public virtual IDateTime AddMonths (int months);
+public virtual IDateTime AddSeconds (int seconds);
 public virtual IDateTime AddTicks (long ticks);
+public virtual IDateTime AddYears (int years);
+public virtual void AssociateWith (IDateTime dt);
+public virtual int CompareTo (IDateTime dt);
+public override void CopyFrom (Ical.Net.ICopyable obj);
+public virtual bool GreaterThan (IDateTime dt);
+public virtual bool GreaterThanOrEqual (IDateTime dt);
+public virtual bool LessThan (IDateTime dt);
+public virtual bool LessThanOrEqual (IDateTime dt);
 public virtual System.TimeSpan Subtract (IDateTime dt);
 public virtual IDateTime Subtract (System.TimeSpan ts);
 public virtual IDateTime ToTimeZone (string tzId);
 public static IDateTime op_Addition (CalDateTime left, System.TimeSpan right);
+public static bool op_Equality (CalDateTime left, IDateTime right);
+public static bool op_GreaterThan (CalDateTime left, IDateTime right);
+public static bool op_GreaterThanOrEqual (CalDateTime left, IDateTime right);
+public static bool op_Inequality (CalDateTime left, IDateTime right);
+public static bool op_LessThan (CalDateTime left, IDateTime right);
+public static bool op_LessThanOrEqual (CalDateTime left, IDateTime right);
 public static System.TimeSpan op_Subtraction (CalDateTime left, IDateTime right);
 public static IDateTime op_Subtraction (CalDateTime left, System.TimeSpan right);
 ```
@@ -420,65 +663,27 @@ Modified methods:
 Added methods:
 
 ```csharp
-public virtual IDateTime Add (Duration d);
-public virtual Duration Subtract (IDateTime dt);
-public virtual System.TimeSpan SubtractExact (IDateTime dt);
+public CalDateTime Add (Duration d);
+public CalDateTime AddDays (int days);
+public CalDateTime AddHours (int hours);
+public CalDateTime AddMinutes (int minutes);
+public CalDateTime AddMonths (int months);
+public CalDateTime AddSeconds (int seconds);
+public CalDateTime AddYears (int years);
+public virtual int CompareTo (CalDateTime dt);
+public bool GreaterThan (CalDateTime dt);
+public bool GreaterThanOrEqual (CalDateTime dt);
+public bool LessThan (CalDateTime dt);
+public bool LessThanOrEqual (CalDateTime dt);
+public Duration Subtract (CalDateTime dt);
+public System.TimeSpan SubtractExact (CalDateTime dt);
 public CalDateTime ToTimeZone (string otherTzId);
-```
-
-
-#### Type Changed: Ical.Net.DataTypes.IDateTime
-
-Removed properties:
-
-```csharp
-public virtual System.DateTimeOffset AsDateTimeOffset { get; }
-public virtual System.DateTime AsSystemLocal { get; }
-public virtual bool HasDate { get; set; }
-public virtual int Millisecond { get; }
-public virtual long Ticks { get; }
-```
-
-Modified properties:
-
-```diff
--public abstract System.DateTime Date { get; }
-+public abstract System.DateOnly Date { get; }
- public abstract bool HasTime { get; ---set;--- }
- public abstract string TzId { get; ---set;--- }
- public abstract System.DateTime Value { get; ---set;--- }
-```
-
-Added properties:
-
-```csharp
-public virtual bool IsFloating { get; }
-public virtual System.TimeOnly? Time { get; }
-```
-
-Removed methods:
-
-```csharp
-public virtual IDateTime Add (System.TimeSpan ts);
-public virtual IDateTime AddMilliseconds (int milliseconds);
-public virtual IDateTime AddTicks (long ticks);
-public virtual System.TimeSpan Subtract (IDateTime dt);
-public virtual IDateTime Subtract (System.TimeSpan ts);
-```
-
-Modified methods:
-
-```diff
--public abstract IDateTime ToTimeZone (string tzId)
-+public abstract IDateTime ToTimeZone (string otherTzId)
-```
-
-Added methods:
-
-```csharp
-public virtual IDateTime Add (Duration d);
-public virtual Duration Subtract (IDateTime dt);
-public virtual System.TimeSpan SubtractExact (IDateTime dt);
+public static bool op_Equality (CalDateTime left, CalDateTime right);
+public static bool op_GreaterThan (CalDateTime left, CalDateTime right);
+public static bool op_GreaterThanOrEqual (CalDateTime left, CalDateTime right);
+public static bool op_Inequality (CalDateTime left, CalDateTime right);
+public static bool op_LessThan (CalDateTime left, CalDateTime right);
+public static bool op_LessThanOrEqual (CalDateTime left, CalDateTime right);
 ```
 
 
@@ -499,20 +704,15 @@ Removed constructors:
 ```csharp
 public Period ();
 public Period (IDateTime occurs);
+public Period (IDateTime start, IDateTime end);
 public Period (IDateTime start, System.TimeSpan duration);
 ```
 
-Modified constructors:
-
-```diff
--public Period (IDateTime start, IDateTime end = NULL)
-+public Period (IDateTime start, IDateTime end)
-```
-
-Added constructor:
+Added constructors:
 
 ```csharp
-public Period (IDateTime start, Duration duration);
+public Period (CalDateTime start, CalDateTime end);
+public Period (CalDateTime start, Duration duration);
 ```
 
 Modified properties:
@@ -520,15 +720,29 @@ Modified properties:
 ```diff
 -public virtual System.TimeSpan Duration { get; ---set;--- }
 +public virtual Duration? Duration { get; set; }
- public virtual IDateTime EndTime { get; ---set;--- }
- public virtual IDateTime StartTime { get; ---set;--- }
+-public virtual IDateTime EndTime { get; ---set;--- }
++public virtual CalDateTime EndTime { get; set; }
+-public virtual IDateTime StartTime { get; ---set;--- }
++public virtual CalDateTime StartTime { get; set; }
 ```
 
 Added properties:
 
 ```csharp
 public virtual Duration? EffectiveDuration { get; }
-public virtual IDateTime EffectiveEndTime { get; }
+public virtual CalDateTime EffectiveEndTime { get; }
+```
+
+Removed method:
+
+```csharp
+public virtual bool Contains (IDateTime dt);
+```
+
+Added method:
+
+```csharp
+public virtual bool Contains (CalDateTime dt);
 ```
 
 
@@ -568,6 +782,8 @@ public Trigger (Duration ts);
 Modified properties:
 
 ```diff
+-public virtual IDateTime DateTime { get; set; }
++public virtual CalDateTime DateTime { get; set; }
 -public virtual System.TimeSpan? Duration { get; set; }
 +public virtual Duration? Duration { get; set; }
 ```
@@ -592,6 +808,7 @@ Modified properties:
 ```
 
 
+#### Removed Type Ical.Net.DataTypes.IDateTime
 #### Removed Type Ical.Net.DataTypes.PeriodList
 #### New Type: Ical.Net.DataTypes.Duration
 
@@ -626,8 +843,8 @@ public struct Duration {
 ```csharp
 public class ExceptionDates : Ical.Net.DataTypes.PeriodListWrapperBase {
 	// methods
-	public ExceptionDates Add (IDateTime dt);
-	public ExceptionDates AddRange (System.Collections.Generic.IEnumerable<IDateTime> dates);
+	public ExceptionDates Add (CalDateTime dt);
+	public ExceptionDates AddRange (System.Collections.Generic.IEnumerable<CalDateTime> dates);
 }
 ```
 
@@ -637,9 +854,9 @@ public class ExceptionDates : Ical.Net.DataTypes.PeriodListWrapperBase {
 public abstract class PeriodListWrapperBase {
 	// methods
 	public void Clear ();
-	public bool Contains (IDateTime dt);
-	public System.Collections.Generic.IEnumerable<IDateTime> GetAllDates ();
-	public bool Remove (IDateTime dt);
+	public bool Contains (CalDateTime dt);
+	public System.Collections.Generic.IEnumerable<CalDateTime> GetAllDates ();
+	public bool Remove (CalDateTime dt);
 }
 ```
 
@@ -648,9 +865,9 @@ public abstract class PeriodListWrapperBase {
 ```csharp
 public class RecurrenceDates : Ical.Net.DataTypes.PeriodListWrapperBase {
 	// methods
-	public RecurrenceDates Add (IDateTime dt);
+	public RecurrenceDates Add (CalDateTime dt);
 	public RecurrenceDates Add (Period period);
-	public RecurrenceDates AddRange (System.Collections.Generic.IEnumerable<IDateTime> dates);
+	public RecurrenceDates AddRange (System.Collections.Generic.IEnumerable<CalDateTime> dates);
 	public RecurrenceDates AddRange (System.Collections.Generic.IEnumerable<Period> periods);
 	public bool Contains (Period period);
 	public System.Collections.Generic.IEnumerable<Period> GetAllPeriods ();
@@ -696,7 +913,7 @@ public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Eva
 Added method:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -717,7 +934,7 @@ public override System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Ev
 Added method:
 
 ```csharp
-public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceTime, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceTime, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -742,7 +959,7 @@ public virtual System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Eva
 Added method:
 
 ```csharp
-public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public virtual System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -757,7 +974,7 @@ public override System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Ev
 Added method:
 
 ```csharp
-public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -776,11 +993,11 @@ protected System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Evaluate
 Added methods:
 
 ```csharp
-public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
-protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateExDate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd);
-protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateExRule (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd);
-protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateRDate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd);
-protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateRRule (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
+protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateExDate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd);
+protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateExRule (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd);
+protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateRDate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd);
+protected System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> EvaluateRRule (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -795,7 +1012,7 @@ public override System.Collections.Generic.HashSet<Ical.Net.DataTypes.Period> Ev
 Added method:
 
 ```csharp
-public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -813,7 +1030,7 @@ public void EvaluateToPreviousOccurrence (Ical.Net.DataTypes.IDateTime completed
 Added method:
 
 ```csharp
-public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.IDateTime referenceDate, Ical.Net.DataTypes.IDateTime periodStart, Ical.Net.DataTypes.IDateTime periodEnd, bool includeReferenceDateInResults);
+public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period> Evaluate (Ical.Net.DataTypes.CalDateTime referenceDate, Ical.Net.DataTypes.CalDateTime periodStart, Ical.Net.DataTypes.CalDateTime periodEnd, bool includeReferenceDateInResults);
 ```
 
 
@@ -821,6 +1038,22 @@ public override System.Collections.Generic.IEnumerable<Ical.Net.DataTypes.Period
 #### Removed Type Ical.Net.Evaluation.TimeZoneEvaluator
 
 ### Namespace Ical.Net.Serialization.DataTypes
+
+#### Type Changed: Ical.Net.Serialization.DataTypes.DateTimeSerializer
+
+Modified base type:
+
+```diff
+-Ical.Net.Serialization.DataTypes.EncodableDataTypeSerializer
++Ical.Net.Serialization.SerializerBase
+```
+
+Added method:
+
+```csharp
+public virtual System.Collections.Generic.IReadOnlyList<Ical.Net.CalendarParameter> GetParameters (object value);
+```
+
 
 #### Type Changed: Ical.Net.Serialization.DataTypes.RecurrencePatternSerializer
 
