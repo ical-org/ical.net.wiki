@@ -2,7 +2,7 @@
 
 ## Ical.Net.dll - Breaking Changes Only
 
-> Assembly Version Changed: 5.0.0.0 vs 4.3.1.0
+> Assembly Version Changed: 5.0.0-daily.5 vs 4.3.1
 
 ### Namespace Ical.Net
 
@@ -386,6 +386,7 @@ Modified base type:
 Removed constructors:
 
 ```csharp
+public CalDateTime ();
 public CalDateTime (IDateTime);
 public CalDateTime (System.DateTime);
 public CalDateTime (string);
@@ -516,7 +517,7 @@ Modified properties:
 -public int Count { get; set; }
 +public int? Count { get; set; }
 -public System.DateTime Until { get; set; }
-+public System.DateTime? Until { get; set; }
++public CalDateTime Until { get; set; }
 ```
 
 
@@ -660,8 +661,10 @@ Removed method:
 public virtual void CheckMutuallyExclusive<T, TU> (string, string, T, TU);
 ```
 
+
 #### Removed Type Ical.Net.Serialization.DataTypes.TimeSpanSerializer
 
+# API diff: Ical.Net.dll
 
 ## Ical.Net.dll - All Changes
 
@@ -1181,6 +1184,7 @@ Modified base type:
 Removed constructors:
 
 ```csharp
+public CalDateTime ();
 public CalDateTime (IDateTime value);
 public CalDateTime (System.DateTime value);
 public CalDateTime (string value);
@@ -1426,7 +1430,7 @@ Modified properties:
 -public int Count { get; set; }
 +public int? Count { get; set; }
 -public System.DateTime Until { get; set; }
-+public System.DateTime? Until { get; set; }
++public CalDateTime Until { get; set; }
 ```
 
 
@@ -1731,7 +1735,7 @@ public virtual void CheckMutuallyExclusive<T, TU> (string name1, string name2, T
 Added methods:
 
 ```csharp
-public virtual void CheckMutuallyExclusive<T, TU> (string name1, string name2, T? obj1, TU? obj2);
+public virtual void CheckMutuallyExclusive (string name1, string name2, int? obj1, Ical.Net.DataTypes.CalDateTime obj2);
 public virtual void CheckRange (string name, int? value, int min, int max);
 public virtual void CheckRange (string name, int? value, int min, int max, bool allowZero);
 ```
@@ -1752,3 +1756,4 @@ public class DurationSerializer : Ical.Net.Serialization.SerializerBase, Ical.Ne
 	public override string SerializeToString (object obj);
 }
 ```
+
