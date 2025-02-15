@@ -2,7 +2,7 @@
 
 ## Ical.Net.dll - Breaking Changes Only
 
-> Assembly Version Changed: 5.0.0-pre.39 vs 4.3.1
+> Assembly Version Changed: 5.0.0-pre.40 vs 4.3.1
 
 ### Namespace Ical.Net
 
@@ -668,7 +668,7 @@ public virtual void CheckMutuallyExclusive<T, TU> (string, string, T, TU);
 
 ## Ical.Net.dll - All Changes
 
-> Assembly Version Changed: 5.0.0-pre.39 vs 4.3.1.0
+> Assembly Version Changed: 5.0.0-pre.40 vs 4.3.1.0
 
 ### Namespace Ical.Net
 
