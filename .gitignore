@@ -1,0 +1,46 @@
+# Ignore media files (large binaries)
+
+# Ignore temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+
+# Ignore system files
+ehthumbs.db
+Icon?
+._*
+
+# Ignore VS Code settings (if used)
+.vscode/
+
+# Ignore Mac system files
+.DS_Store
+
+# Ignore Windows system files
+desktop.ini
+
+# Ignore node_modules if any scripts/tools are used
+node_modules/
+
+# Ignore log files
+*.log
+/.vs/ical.net.wiki/copilot-chat/bc85d656/sessions
+/.vs/ical.net.wiki/copilot-chat/bc85d656/sessions/880212bb-c5b0-4a50-b8c8-a76a7bcf6e1e
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/CodeChunks.db
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/CodeChunks.db-shm
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/CodeChunks.db-wal
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/SemanticSymbols.db
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/SemanticSymbols.db-shm
+/.vs/ical.net.wiki/CopilotIndices/17.13.444.19527/SemanticSymbols.db-wal
+/.vs/ical.net.wiki/FileContentIndex
+/.vs/ical.net.wiki/FileContentIndex/135d1824-59a5-4d9d-ba1d-0074d7e5ffe8.vsidx
+/.vs/ical.net.wiki/FileContentIndex/7df226f7-bb45-45c6-a91d-6ea5c36012b5.vsidx
+/.vs/ical.net.wiki/FileContentIndex/ae967f01-5b17-4abf-9906-d9578156bb76.vsidx
+/.vs/ical.net.wiki/FileContentIndex/bd445b27-3666-4782-8aad-607ddc66342f.vsidx
+/.vs/ical.net.wiki/FileContentIndex/daf06566-7dfd-4305-b63b-6ae3258bd1b4.vsidx
+/.vs/slnx.sqlite
