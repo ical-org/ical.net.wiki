@@ -1,3 +1,7 @@
+### Migrating to v5
+
+Currently we provide the documentation of [API Changes v4 to v5](API-Changes-v4-to-v5.md)
+
 ### Migrating to v4
 ical.net v4+ targets [.NET Standard 1.3](https://docs.microsoft.com/en-us/dotnet/standard/net-standard), and migrating to the latest version(s) shouldn't take long if you're targeting .NET Core 1.3+ or .NET Framework 4.6+.
 
@@ -13,6 +17,3 @@ ical.net v4+ targets [.NET Standard 1.3](https://docs.microsoft.com/en-us/dotnet
 
 ### Migrating to v3
 Lots of interfaces were deleted. This release was about getting a .NET Core/Standard version published, and having a release that removed a bunch of mostly hidden `public` interfaces that shouldn't exist, or should have been `internal`.
-
-### Migrating from dday.ical
-[See the Migrating from dday.ical guide](https://github.com/rianjs/ical.net/wiki/Migrating-from-dday.ical)
