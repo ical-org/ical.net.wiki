@@ -14,9 +14,6 @@ ehthumbs.db
 Icon?
 ._*
 
-# Ignore VS Code settings (if used)
-.vscode/
-
 # Ignore Mac system files
 .DS_Store
 
@@ -29,6 +26,6 @@ node_modules/
 # Ignore log files
 *.log
 
-# Visual Studio cache/options directory
+# Visual Studio cache/options/settings directory
 .vs/
 .vscode/
