@@ -1,5 +1,7 @@
 # API diff: Ical.Net.dll
 
+> Report created with [Mono.ApiTools.NuGetDiff](https://github.com/mattleibow/Mono.ApiTools.NuGetDiff)
+
 ## Ical.Net.dll - Breaking Changes
 
 > Assembly Version Changed: 5.0.0.0 vs 4.3.1.0
