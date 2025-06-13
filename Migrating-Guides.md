@@ -8,6 +8,8 @@ In general, users' feedback has been overwhelmingly positive, and the migration 
 
 ---
 
+# What's New in Ical.Net v5.0.0
+
 ## 🚀 Improved Performance and Stability
 
 The v5.0.0 release includes significant performance improvements and stability enhancements, particularly in recurrence evaluation and timezone handling. Below are benchmark comparisons between v4.3.1 and v5.0.0 GA:
@@ -44,6 +46,8 @@ The project is actively maintained, and we are working on further improvements t
 Your feedback is valuable — please let us know about your migration experience or any issues by opening an issue or discussion on the [GitHub repository](https://github.com/ical-org/ical.net).
 
 ---
+
+# Migration
 
 ## ❓ Nullable Reference Types (NRT) Support
 
