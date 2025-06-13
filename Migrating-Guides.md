@@ -2,7 +2,9 @@
 
 This guide outlines the **breaking changes**, **removals**, and **new patterns** introduced in Ical.Net v5.0.0, helping you update your codebase from v4.3.1.
 
-In general, users' feedback has been overwhelmingly positive, and the migration is expected to be straightforward for most users implementing standard iCalendar functionality. 
+In general, users' feedback has been overwhelmingly positive, and the migration is expected to be straightforward for most users implementing standard iCalendar functionality.
+
+> For a detailed list of changes, please refer to the [API Changes v4 to v5](API-Changes-v4-to-v5.md).
 
 ---
 
