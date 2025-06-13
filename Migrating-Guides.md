@@ -104,6 +104,9 @@ calendar.GetOccurrences(start).TakeWhileBefore(toDate);
 calendar.GetOccurrences(CalDateTime start, EvaluationOptions options);
 calendar.GetOccurrences(start).TakeWhileBefore(end);
 ```
+> Note: Use `TakeWhileBefore` to limit occurrences to a specific end date.
+
+> Note: From occurrences use `Period.StartTime` and `Period.Duration` or `Period.EffectiveDuration` to work with durations instead of `TimeSpan` or end date.
 
 ---
 
