@@ -35,6 +35,16 @@ Around 50 issues have been addressed in the v5.0.0 release. These include many t
 
 In case you have implemented workarounds for any of these issues, please review the [GitHub issue tracker](https://github.com/ical-org/ical.net/issues?q=is%3Aissue%20state%3Aclosed%20closed%3A%3C%3D2025-06-30%20sort%3Acreated-desc) for details on how they have been resolved.
 
+## 🔮 Future
+
+We encourage all users to migrate to Ical.Net v5.0.0 to benefit from improved performance, stability, and null-safety.
+
+The project is actively maintained, and we are working on further improvements that may introduce additional breaking changes in future major releases. 
+
+Your feedback is valuable — please let us know about your migration experience or any issues by opening an issue or discussion on the [GitHub repository](https://github.com/ical-org/ical.net).
+
+---
+
 ## ❓ Nullable Reference Types (NRT) Support
 
 Ical.Net v5.0.0 now enables [Nullable Reference Types (NRT)](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) throughout the library. This means:
