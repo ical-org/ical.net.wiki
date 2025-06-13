@@ -1,3 +1,19 @@
+<img src="Media/logo.png" alt="Logo" height="70" />
+
+## Introduction to iCalendar and Ical.Net
+
+[iCalendar](https://datatracker.ietf.org/doc/html/rfc5545) is a widely used standard (RFC 5545) for exchanging calendar and scheduling information such as events, to-dos, journal entries, and free/busy information. It is supported by most major calendar applications and services, making it a common format for interoperability.
+
+**Ical.Net** is a .NET library that provides a simple and flexible API for creating, parsing, and serializing iCalendar data. It is useful for:
+
+- Generating `.ics` files for calendar events and schedules.
+- Parsing existing iCalendar data from files or streams.
+- Managing recurring events, time zones, and reminders.
+- Integrating calendar functionality into .NET applications.
+
+---
+## Getting Started with Ical.Net
+
 ### Create a simple calendar event
 
 ```C#
@@ -7,8 +23,8 @@ var calendarEvent = new CalendarEvent
     // If Name property is used, it MUST be RFC 5545 compliant
     Summary = "Event Title", // Should always be present
     Description = "Event description goes here", // optional
-    Start = new CalDateTime(date),
-    End = new CalDateTime(date.AddHours(2)),
+    Start = date,
+    End = date.AddHours(2),
 };
 
 var calendar = new Ical.Net.Calendar();
@@ -19,9 +35,9 @@ var serializedCalendar = serializer.SerializeToString(calendar);
 Console.WriteLine(serializedCalendar);
 ```
 Output (DTSTAMP and UID will differ):
-```
+```ics
 BEGIN:VCALENDAR
-PRODID:-//github.com/ical-org/ical.net//NONSGML ical.net 4.0//EN
+PRODID:-//github.com/ical-org/ical.net//NONSGML ical.net 5.0.0//EN
 VERSION:2.0
 BEGIN:VEVENT
 DESCRIPTION:Event description goes here
@@ -42,16 +58,16 @@ END:VCALENDAR
 ### Create a calendar with a recurring event
 
 ```csharp
-var now = DateTime.Now;
+var now = CalDateTime.Now;
 var later = now.AddHours(1);
 
-//Repeat daily for 5 days
+// Repeat daily for 5 days
 var rrule = new RecurrencePattern(FrequencyType.Daily, 1) { Count = 5 };
 
 var e = new CalendarEvent
 {
-    Start = new CalDateTime(now),
-    End = new CalDateTime(later),
+    Start = now,
+    End = later,
     RecurrenceRules = new List<RecurrencePattern> { rrule },
 };
 
@@ -64,10 +80,10 @@ var serializedCalendar = serializer.SerializeToString(calendar);
 
 Output:
 
-```
+```ics
 BEGIN: VCALENDAR
 VERSION:2.0
-PRODID: -//github.com/ical-org/ical.net//NONSGML ical.net 4.0//EN
+PRODID: -//github.com/ical-org/ical.net//NONSGML ical.net 5.0.0//EN
 BEGIN:VEVENT
 DTEND:20160704T172520
 DTSTAMP:20160704T162520
