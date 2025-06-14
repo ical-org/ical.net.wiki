@@ -8,7 +8,7 @@
 
 ### Nullable Reference Types (NRT) Support
 
-Ical.Net v5.0.0 now enables [Nullable Reference Types (NRT)](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) throughout the library. This means:
+iCal.NET v5.0.0 now enables [Nullable Reference Types (NRT)](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) throughout the library. This means:
 
 - Reference type nullability is now explicitly annotated in all public APIs.
 - The compiler will provide warnings for possible null reference issues, helping you write safer and more robust code.

@@ -1,10 +1,10 @@
 ﻿<img src="Media/logo.png" alt="Logo" height="70" />
 
-## Introduction to iCalendar and Ical.Net
+## Introduction to iCalendar and iCal.NET
 
 [iCalendar](https://datatracker.ietf.org/doc/html/rfc5545) is a widely used standard (RFC 5545) for exchanging calendar and scheduling information such as events, to-dos, journal entries, and free/busy information. It is supported by most major calendar applications and services, making it a common format for interoperability.
 
-**Ical.Net** is a .NET library that provides a simple and flexible API for creating, parsing, and serializing iCalendar data. It is useful for:
+**iCal.NET** is a .NET library that provides a simple and flexible API for creating, parsing, and serializing iCalendar data. It is useful for:
 
 - Generating `.ics` files for calendar events and schedules.
 - Parsing existing iCalendar data from files or streams.
@@ -12,7 +12,7 @@
 - Integrating calendar functionality into .NET applications.
 
 ---
-## Getting Started with Ical.Net
+## Getting Started with iCal.NET
 
 ### Create a simple calendar event
 

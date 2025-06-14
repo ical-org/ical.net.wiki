@@ -1,6 +1,6 @@
 ﻿RFC 5545 [allows for attachments](https://tools.ietf.org/html/rfc5545#section-3.8.1.1) on several calendar components.
 
-| RFC 5445 | ical.net  |
+| RFC 5445 | iCal.NET  |
 |----------|-----------|
 | VALARM   | `Alarm`   |
 | VEVENT   | `CalendarEvent`   |
@@ -14,7 +14,7 @@ Attachments come in two forms:
 
 ## Uri attachment
 
-ical.net can serialize any URI that [System.Uri](https://msdn.microsoft.com/en-us/library/system.uri(v=vs.110).aspx) can understand: HTTP, email addresses, LDAP URLs, local filesystem paths, UNC paths, etc.
+iCal.NET can serialize any URI that [System.Uri](https://msdn.microsoft.com/en-us/library/system.uri(v=vs.110).aspx) can understand: HTTP, email addresses, LDAP URLs, local filesystem paths, UNC paths, etc.
 
 ```csharp
 var attachment = new Attachment(new Uri("ldap://example.com:3333/o=eExample Industries,c=3DUS??(cn=3DBJohn Smith)"));

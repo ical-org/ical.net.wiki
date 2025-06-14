@@ -11,7 +11,7 @@ var smallerCalendar = new Calendar();
 smallerCalendar.Events.AddRange(relevantEvent);
 ```
 
-Incidentally, if you need to do something like this in your application, you may wish to read the [concurrency page](https://github.com/rianjs/ical.net/wiki/Concurrency-scenarios-and-PLINQ) for information on how to spread the work across all your CPU cores.
+Incidentally, if you need to do something like this in your application, you may wish to read the [concurrency page](https://github.com/ical-org/ical.net/wiki/Concurrency-scenarios-and-PLINQ) for information on how to spread the work across all your CPU cores.
 
 ## Working with sets of events
 

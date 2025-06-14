@@ -31,7 +31,7 @@
 
 ### A better example
 
-An even better example would wrap the ical text in a unit test that asserted the expected behavior, if you can, so I can incorporate it into the extensive ical.net unit test suite as part of the fix. I realize not everyone can do this, and that's OK.
+An even better example would wrap the ical text in a unit test that asserted the expected behavior, if you can, so I can incorporate it into the extensive iCal.NET unit test suite as part of the fix. I realize not everyone can do this, and that's OK.
 
 ```csharp
 public void RDateShouldBeUnionedWithRecurrenceSet()
