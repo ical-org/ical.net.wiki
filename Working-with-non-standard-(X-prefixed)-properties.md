@@ -1,4 +1,4 @@
-RFC-5545 allows for non-standard properties, prefixed with a `X-`. Outlook, Google Calendar, and many other calendar applications make use of these non-standard properties for their own purposes. ical.net makes no attempt to support all of them, because they can be literally anything.
+﻿RFC-5545 allows for non-standard properties, prefixed with a `X-`. Outlook, Google Calendar, and many other calendar applications make use of these non-standard properties for their own purposes. ical.net makes no attempt to support all of them, because they can be literally anything.
 
 ## Add a non-standard property to a CalendarEvent
 

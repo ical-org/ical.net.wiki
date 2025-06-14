@@ -1,4 +1,4 @@
-### On calendars
+﻿### On calendars
 When constructing a `Calendar`, you may wish to give it a time zone. Behind the scenes, time zone operations use NodaTime to do the heavy lifting for date/time conversions, and any time zone string that NodaTime supports will work.
 
 ```csharp

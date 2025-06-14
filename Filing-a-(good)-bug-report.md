@@ -1,4 +1,4 @@
-### Information to include
+﻿### Information to include
 
 * **Nuget version**: What version of the nuget package are you using? Did you update to the latest version? Sometimes I publish multiple nuget versions in a single day. Point releases typically contain one or more bugfixes, usually reported by people like you.
 * Describe the **observed behavior**: "Occurrences happened at the same time every day"

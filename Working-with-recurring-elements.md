@@ -1,4 +1,4 @@
-It's impossible to provide an example of every type of recurrence scenario, so here are a few that represent some common use cases. If you'd like to see a specific example laid out, please [create an issue](https://github.com/rianjs/ical.net/issues).
+﻿It's impossible to provide an example of every type of recurrence scenario, so here are a few that represent some common use cases. If you'd like to see a specific example laid out, please [create an issue](https://github.com/rianjs/ical.net/issues).
 
 ## How to think about occurrences
 

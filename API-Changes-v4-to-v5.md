@@ -1,4 +1,4 @@
-# API diff: Ical.Net.dll
+﻿# API diff: Ical.Net.dll
 
 > Report created with [Mono.ApiTools.NuGetDiff](https://github.com/mattleibow/Mono.ApiTools.NuGetDiff)
 

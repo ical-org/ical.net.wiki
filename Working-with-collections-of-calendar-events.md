@@ -1,4 +1,4 @@
-## Extract a range of calendar events from a calendar
+﻿## Extract a range of calendar events from a calendar
 
 ```csharp
 var relevantEvents = bigCalendar.GetOccurrences(start, end)

@@ -1,4 +1,4 @@
-<img src="Media/logo.png" alt="Logo" height="70" />
+﻿<img src="Media/logo.png" alt="Logo" height="70" />
 
 ## Introduction to iCalendar and Ical.Net
 

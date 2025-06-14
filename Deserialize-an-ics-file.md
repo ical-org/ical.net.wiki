@@ -1,4 +1,4 @@
-`ics` files are like containers: they can contain one or more `VCALENDAR`s, and each `VCALENDAR` can contain many elements.
+﻿`ics` files are like containers: they can contain one or more `VCALENDAR`s, and each `VCALENDAR` can contain many elements.
 
 ## Deserializing a single VCALENDAR
 

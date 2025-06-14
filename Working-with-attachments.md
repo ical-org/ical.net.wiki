@@ -1,4 +1,4 @@
-RFC 5545 [allows for attachments](https://tools.ietf.org/html/rfc5545#section-3.8.1.1) on several calendar components.
+﻿RFC 5545 [allows for attachments](https://tools.ietf.org/html/rfc5545#section-3.8.1.1) on several calendar components.
 
 | RFC 5445 | ical.net  |
 |----------|-----------|
