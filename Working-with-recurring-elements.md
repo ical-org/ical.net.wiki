@@ -25,17 +25,17 @@ Suppose we want to create an event for July 1, between 07:00 and 08:00 that recu
 // The first instance of an event taking place on July 1, 2016 between 07:00 and 08:00.
 var vEvent = new CalendarEvent
 {
-    Start = new CalDateTime(DateTime.Parse("2016-07-01T07:00")),
-    End = new CalDateTime(DateTime.Parse("2016-07-01T08:00")),
+    Start = new CalDateTime("20160701T070000"),
+    End = new CalDateTime("20160701T080000")
 };
 
 // Recur daily through the end of the day, July 31, 2016
 var recurrenceRule = new RecurrencePattern(FrequencyType.Daily, interval: 1)
 {
-    Until = DateTime.Parse("2016-07-31T11:59:59")
+    Until = new CalDateTime("20160731T115959")
 };
 
-vEvent.RecurrenceRules = new List<RecurrencePattern> {recurrenceRule};
+vEvent.RecurrenceRules = new List<RecurrencePattern> { recurrenceRule };
 var calendar = new Calendar();
 calendar.Events.Add(vEvent);
 ```
@@ -44,10 +44,10 @@ Now let's get the set of the occurrences of this event that take place between J
 
 ```csharp
 // Count the occurrences between July 20, and Aug 5
-var searchStart = DateTime.Parse("2016-07-20");
-var searchEnd = DateTime.Parse("2016-08-05");
-var occurrences = calendar.GetOccurrences(searchStart, searchEnd);
-Assert.AreEqual(12, occurrences.Count);
+var searchStart = new CalDateTime("20160720");
+var searchEnd = new CalDateTime("20160805");
+var occurrences = calendar.GetOccurrences(searchStart).TakeWhileBefore(searchEnd);
+Assert.That(occurrences.Count(), Is.EqualTo(12));
 ```
 
 ## Every other Tuesday until the end of the year
@@ -58,23 +58,23 @@ Suppose we have an event taking place between 07:00 and 08:00 on Tuesday, July 5
 // An event taking place between 07:00 and 08:00, beginning July 5 (a Tuesday)
 var vEvent = new CalendarEvent
 {
-    Start = new CalDateTime(DateTime.Parse("2016-07-05T07:00")),
-    End = new CalDateTime(DateTime.Parse("2016-07-05T08:00")),
+    Start = new CalDateTime("20160705T070000"),
+    End = new CalDateTime("20160705T080000")
 };
 
 // Recurring every other Tuesday until Dec 31
 var rrule = new RecurrencePattern(FrequencyType.Weekly, 2)
 {
-    Until = DateTime.Parse("2016-12-31T11:59:59")
+    Until = new CalDateTime("20161231T115959")
 };
 vEvent.RecurrenceRules = new List<RecurrencePattern> { rrule };
 
 // Count every other Tuesday between Jan 1, 2010 and Dec 31. There should be 13 in total
-var searchStart = DateTime.Parse("2010-01-01");
-var searchEnd = DateTime.Parse("2016-12-31");
-var tuesdays = vEvent.GetOccurrences(searchStart, searchEnd);
+var searchStart = new CalDateTime("20100101");
+var searchEnd = new CalDateTime("20161231");
+var tuesdays = vEvent.GetOccurrences(searchStart).TakeWhileBefore(searchEnd);
 
-Assert.AreEqual(13, tuesdays.Count);
+Assert.That(tuesdays.Count(), Is.EqualTo(13));
 ```
 
 ## The second day of every month
@@ -82,14 +82,17 @@ Assert.AreEqual(13, tuesdays.Count);
 ```csharp
 var rrules = new RecurrencePattern(FrequencyType.Monthly)
 {
-    ByMonthDay = new List<int> { 2 },  // Your day of the month goes here
+    ByMonthDay = [2],  // Your day of the month goes here
+    Count = 5
 };
 var monthlyOnDay = new CalendarEvent
 {
-    Start = new CalDateTime(_now),
-    End = new CalDateTime(_now.AddHours(1)),
+    Start = new CalDateTime(CalDateTime.Now),
+    End = new CalDateTime(CalDateTime.Now.AddHours(1)),
     RecurrenceRules = new List<RecurrencePattern> { rrules },
 };
+
+Assert.That(monthlyOnDay.GetOccurrences().Count(), Is.EqualTo(5));
 ```
 
 ## The fourth Thursday of every November
@@ -97,32 +100,29 @@ var monthlyOnDay = new CalendarEvent
 In the United States, Thanksgiving is the fourth Thursday of every November. Let's count the number of Thanksgivings between Jan 1, 2000 and Jan 1, 2017. We should end up with 17.
 
 ```csharp
-// US Thanksgiving was on November 23 in 2000
-var vEvent = new CalendarEvent
-{
-    Start = new CalDateTime(DateTime.Parse("2000-11-23T07:00")),
-    End = new CalDateTime(DateTime.Parse("2000-11-23T19:00")),
-};
-
-// Thanksgiving happens yearly, with no end
 var rrule = new RecurrencePattern(FrequencyType.Yearly, 1)
 {
     Frequency = FrequencyType.Yearly,
     Interval = 1,
-    ByMonth = new List<int> { 11 },
-    ByDay = new List<IWeekDay> { new WeekDay { DayOfWeek = DayOfWeek.Thursday, Offset = 4 } },
-    Until = DateTime.MaxValue
+    ByMonth = [11],
+    ByDay = [new WeekDay { DayOfWeek = DayOfWeek.Thursday, Offset = 4 }],
+};
+
+var vEvent = new CalendarEvent
+{
+    Start = new CalDateTime("20001123T070000"),
+    End = new CalDateTime("20001123T190000")
 };
 vEvent.RecurrenceRules = new List<RecurrencePattern> { rrule };
 
-var searchStart = DateTime.Parse("2000-01-01");
-var searchEnd = DateTime.Parse("2017-01-01");
-var usThanksgivings = vEvent.GetOccurrences(searchStart, searchEnd);
+var searchStart = new CalDateTime("20000101");
+var searchEnd = new CalDateTime("20170101");
+var usThanksgivings = vEvent.GetOccurrences(searchStart).TakeWhileBefore(searchEnd).ToList();
 
-Assert.AreEqual(17, usThanksgivings.Count);
+Assert.That(usThanksgivings, Has.Count.EqualTo(17));
 foreach (var thanksgiving in usThanksgivings)
 {
-    Assert.IsTrue(thanksgiving.Period.StartTime.DayOfWeek == DayOfWeek.Thursday);
+    Assert.That(thanksgiving.Period.StartTime.DayOfWeek, Is.EqualTo(DayOfWeek.Thursday));
 }
 ```
 
@@ -135,24 +135,24 @@ Let's create an event that happens every day in 2016, between 07:00 and 08:00, e
 ```csharp
 var vEvent = new CalendarEvent
 {
-    Start = new CalDateTime(DateTime.Parse("2016-01-01T07:00")),
-    End = new CalDateTime(DateTime.Parse("2016-12-31T08:00")),
-    RecurrenceRules = new List<RecurrencePattern> { new RecurrencePattern(FrequencyType.Daily, 1)},
+    Start = new CalDateTime("20160101T070000"),
+    End = new CalDateTime("20161231T080000"),
+    RecurrenceRules = new List<RecurrencePattern> { new (FrequencyType.Daily, 1) }
 };
 
 //Define the exceptions: Sunday
 var exceptionRule = new RecurrencePattern(FrequencyType.Weekly, 1)
 {
-    ByDay = new List<IWeekDay> { new WeekDay(DayOfWeek.Sunday) }
+    ByDay = [new WeekDay(DayOfWeek.Sunday)]
 };
-vEvent.ExceptionRules = new List<RecurrencePattern> {exceptionRule};
+vEvent.ExceptionRules = new List<RecurrencePattern> { exceptionRule };
 
 var calendar = new Calendar();
 calendar.Events.Add(vEvent);
 
 // There should be 314 days that have event occurrences...
-var searchStart = DateTime.Parse("2015-12-31");
-var searchEnd = DateTime.Parse("2017-01-01");
-var occurrences = calendar.GetOccurrences(searchStart, searchEnd);
-Assert.AreEqual(314, occurrences.Count);
+var searchStart = new CalDateTime("20151231");
+var searchEnd = new CalDateTime("20170101");
+var occurrences = calendar.GetOccurrences(searchStart).TakeWhileBefore(searchEnd);
+Assert.That(occurrences.Count(), Is.EqualTo(314));
 ```
