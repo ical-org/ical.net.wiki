@@ -1,6 +1,6 @@
-﻿# 📦 iCal.NET v5.0.0 Migration Guide
+﻿# 📦 iCal.NET v5.x Migration Guide
 
-This guide outlines the **breaking changes**, **removals**, and **new patterns** introduced in iCal.NET v5.0.0, helping you update your codebase from v4.3.1.
+This guide outlines the **breaking changes**, **removals**, and **new patterns** introduced in iCal.NET v5.x, helping you update your codebase from v4.3.1.
 
 In general, users' feedback has been overwhelmingly positive, and the migration is expected to be straightforward for most users implementing standard iCalendar functionality.
 
@@ -8,11 +8,11 @@ In general, users' feedback has been overwhelmingly positive, and the migration 
 
 ---
 
-# What's New in iCal.NET v5.0.0
+# What's New in iCal.NET v5.x
 
 ## 🚀 Improved Performance and Stability
 
-The v5.0.0 release includes significant performance improvements and stability enhancements, particularly in recurrence evaluation and timezone handling. Below are benchmark comparisons between v4.3.1 and v5.0.0 GA:
+The v5.x release includes significant performance improvements and stability enhancements, particularly in recurrence evaluation and timezone handling. Below are benchmark comparisons between v4.3.1 and v5.0.0 GA:
 
 ### v4.3.1
 
@@ -22,7 +22,7 @@ The v5.0.0 release includes significant performance improvements and stability e
 | DeserializeCalendar |    16.047 us |  0.2156 us |  0.2016 us |   3.7231 |   0.2441 |    57.03 KB |
 | **Get1000Occurrences**  | 4,011.561 us | 56.7021 us | 53.0392 us | 679.6875 | 515.6250 | 10426.99 KB |
 
-### v5.0.0 GA
+### v5.0.0
 
 | Method              | Mean       | Error     | StdDev    | Gen0     | Gen1     | Allocated  |
 |-------------------- |-----------:|----------:|----------:|---------:|---------:|-----------:|
@@ -39,7 +39,7 @@ In case you have implemented workarounds for any of these issues, please review 
 
 ## 🔮 Future
 
-We encourage all users to migrate to iCal.NET v5.0.0 to benefit from improved performance, stability, and null-safety.
+We encourage all users to migrate to iCal.NET v5.x to benefit from improved performance, stability, and null-safety.
 
 The project is actively maintained, and we are working on further improvements that may introduce additional breaking changes in future major releases. 
 
@@ -51,7 +51,7 @@ Your feedback is valuable — please let us know about your migration experience
 
 ## ❓ Nullable Reference Types (NRT) Support
 
-iCal.NET v5.0.0 now enables [Nullable Reference Types (NRT)](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) throughout the library. This means:
+iCal.NET v5.x now enables [Nullable Reference Types (NRT)](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references) throughout the library. This means:
 
 - Reference type nullability is now explicitly annotated in all public APIs.
 - The compiler will provide warnings for possible null reference issues, helping you write safer and more robust code.
