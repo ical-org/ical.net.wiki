@@ -486,6 +486,46 @@ Start: 04/07/2025 09:00:00 +02:00 Europe/Zurich
 > [!NOTE]
 > Notice how the UTC offset changes from +01:00 to +02:00 after the daylight saving time change, while the local time remains consistent at 09:00.
 
+### Get the first occurrence of all events in a calendar
+
+```cs
+var calendar = new Calendar();
+var start = new CalDateTime(2025, 9, 1, 10, 0, 0);
+
+// Event that recurs daily
+calendar.Events.Add(new CalendarEvent
+{
+    Summary = "Daily event",
+    Start = start,
+    End = start.AddHours(1),
+    RecurrenceRules = [new RecurrencePattern(FrequencyType.Daily, interval: 1)]
+});
+
+// Simple event in far future
+calendar.Events.Add(new CalendarEvent
+{
+    Summary = "Far future event",
+    Start = start.AddYears(10),
+    End = start.AddYears(10).AddHours(1)
+});
+
+var occurrences =
+    calendar.Events
+        .SelectMany(ev => ev.GetOccurrences().Take(1))
+        .ToArray();
+```
+
+Occurrences:
+```text
+2 occurrences:
+Start: 09/01/2025 10:00:00 +02:00
+  Period: PT1H
+  End: 09/01/2025 11:00:00 +02:00
+Start: 09/01/2035 10:00:00 +02:00
+  Period: PT1H
+  End: 09/01/2035 11:00:00 +02:00
+```
+
 ## Advanced Recurrence Rule Examples
 
 ### Every other Tuesday until the end of the year
