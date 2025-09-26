@@ -490,7 +490,7 @@ Start: 04/07/2025 09:00:00 +02:00 Europe/Zurich
 
 ```cs
 var calendar = new Calendar();
-var start = new CalDateTime(2025, 9, 1, 10, 0, 0);
+var start = new CalDateTime(2025, 9, 1, 10, 0, 0, CalDateTime.UtcTzId);
 
 // Event that recurs daily
 calendar.Events.Add(new CalendarEvent
@@ -518,12 +518,12 @@ var occurrences =
 Occurrences:
 ```text
 2 occurrences:
-Start: 09/01/2025 10:00:00 +02:00
-  Period: PT1H
-  End: 09/01/2025 11:00:00 +02:00
-Start: 09/01/2035 10:00:00 +02:00
-  Period: PT1H
-  End: 09/01/2035 11:00:00 +02:00
+Start: 09/01/2025 10:00:00 +00:00 UTC
+    Period: PT1H
+    End: 09/01/2025 11:00:00 +00:00 UTC
+Start: 09/01/2035 10:00:00 +00:00 UTC
+    Period: PT1H
+    End: 09/01/2035 11:00:00 +00:00 UTC
 ```
 
 ## Advanced Recurrence Rule Examples
